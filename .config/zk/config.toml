@@ -41,10 +41,12 @@ author = "Phil"
 
 # GROUP OVERRIDES
 [group.journal]
-paths = ["journal/weekly", "journal/daily"]
+paths = ["journal"]
 
 [group.journal.note]
-filename = "{{format-date now}}"
+filename = "{{format-date now '%Y-%m-%d'}}"
+extension = "md"
+template = "daily.md"
 
 [group.projects]
 paths = ["projects"]
@@ -65,6 +67,9 @@ template = "resource"
 hashtags = true
 # Enable support for :colon:separated:tags:
 colon-tags = true
+# Format used when the LSP inserts links between notes.
+# "markdown" -> [Title](id), "wiki" -> [[id]], or a custom template.
+link-format = "markdown"
 
 
 # EXTERNAL TOOLS

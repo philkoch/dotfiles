@@ -8,6 +8,7 @@ return {
 	"nvim-neotest/neotest",
 	lazy = true,
 	dependencies = {
+		{ "nvim-neotest/nvim-nio", lazy = true },
 		{ "nvim-lua/plenary.nvim", lazy = true },
 		{ "nvim-treesitter/nvim-treesitter", lazy = true },
 		{ "nvim-neotest/neotest-python", lazy = true },

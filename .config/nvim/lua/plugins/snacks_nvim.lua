@@ -27,6 +27,22 @@ return {
 					filename_first = false,
 				},
 			},
+			sources = {
+				files = {
+					ignored = true,
+					hidden = true,
+					exclude = {
+						".git",
+						"node_modules",
+						".cache",
+						"__pycache__",
+						".mypy_cache",
+						"dist",
+						".venv",
+						"venv",
+					},
+				},
+			},
 		},
 		quickfile = { enabled = true },
 		rename = { enabled = false },

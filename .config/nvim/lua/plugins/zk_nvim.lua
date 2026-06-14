@@ -37,9 +37,30 @@ return {
 			{ "<leader>zj", "<cmd>ZkNew { dir = 'journal' }<CR>", desc = "   New Journal" },
 			{ "<leader>zfn", "<cmd>ZkNotes<CR>", desc = "  Find notes" },
 			{ "<leader>zft", "<cmd>ZkTags<CR>", desc = "  Find tags" },
+			{
+				"<leader>zfj",
+				function()
+					zk.edit({ hrefs = { "journal" }, sort = { "created" } }, { title = "Journal" })
+				end,
+				desc = "  Find journal",
+			},
+			{
+				"<leader>zfg",
+				function()
+					Snacks.picker.grep({
+						dirs = { vim.fn.expand("~/private/nxtcld/zk/notebook") },
+						title = "Grep Notes",
+					})
+				end,
+				desc = "  Grep notes",
+			},
+			{ "<leader>zb", "<cmd>ZkBacklinks<CR>", desc = "  Find backlinks" },
+			{ "<leader>zl", "<cmd>ZkLinks<CR>", desc = "  Find outgoing links" },
+			{ "<leader>zi", "<cmd>ZkInsertLink<CR>", desc = "  Insert link" },
+			{ "<leader>zi", ":'<,'>ZkInsertLinkAtSelection<CR>", mode = "x", desc = "  Insert link from selection" },
 		}
 	end,
 	config = function()
-		require("zk").setup()
+		require("zk").setup({ picker = "snacks_picker" })
 	end,
 }

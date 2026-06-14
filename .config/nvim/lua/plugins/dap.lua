@@ -4,8 +4,7 @@ return {
 	"mfussenegger/nvim-dap",
 	dependencies = {
 		{ "mfussenegger/nvim-dap-python", lazy = true },
-		"rcarriga/nvim-dap-ui",
-		"nvim-neotest/nvim-nio",
+		"igorlfs/nvim-dap-view",
 	},
 	lazy = true,
 	-- make sure this is loaded AFTER lsp-config
@@ -78,7 +77,7 @@ return {
 			{
 				"<leader>dp",
 				function()
-					require("dap").repl.open()
+					require("dap-view").jump_to_view("repl")
 				end,
 				desc = "   Open REPL",
 			},
@@ -112,7 +111,7 @@ return {
 			{
 				"<leader>de",
 				function()
-					require("dapui").eval(nil, { enter = true })
+					require("dap.ui.widgets").hover()
 				end,
 				desc = "   Eval under cursor",
 			},
@@ -123,7 +122,7 @@ return {
 		-- allow switching of buffers on step-into action
 		dap.defaults.fallback.switchbuf = "usetab,uselast"
 		-- load vs-code like debug configs per project, if they exist
-		require("dap.ext.vscode").load_launchjs(nil, { python = { "python" } })
+		-- require("dap.ext.vscode").load_launchjs(nil, { python = { "python" } })
 
 		local dap_py = require("dap-python")
 		dap_py.setup("~/.config/nvim/.virtualenvs/debugpy/bin/python", {})
@@ -146,22 +145,26 @@ return {
 			"DapStopped",
 			{ text = "", texthl = "debugStopped", linehl = "debugStopped", numhl = "debugStopped" }
 		)
-		--
-		-- https://github.com/rcarriga/nvim-dap-ui
-		local dap, dapui = require("dap"), require("dapui")
-		dapui.setup()
+		local dap_view = require("dap-view")
+		dap_view.setup({
+			winbar = {
+				controls = {
+					enabled = true,
+				},
+			},
+		})
 
-		dap.listeners.after.event_initialized["dapui_config"] = function()
-			dapui.open()
+		dap.listeners.after.event_initialized["dapview_config"] = function()
+			dap_view.open()
 		end
-		dap.listeners.after.event_attached["dapui_config"] = function()
-			dapui.open()
+		dap.listeners.after.event_attached["dapview_config"] = function()
+			dap_view.open()
 		end
-		dap.listeners.before.event_terminated["dapui_config"] = function()
-			dapui.close()
+		dap.listeners.before.event_terminated["dapview_config"] = function()
+			dap_view.close()
 		end
-		dap.listeners.before.event_exited["dapui_config"] = function()
-			dapui.close()
+		dap.listeners.before.event_exited["dapview_config"] = function()
+			dap_view.close()
 		end
 		-- python debugging
 		table.insert(dap.configurations.python, 1, {
