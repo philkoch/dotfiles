@@ -1,7 +1,6 @@
 export TERMINAL=kitty
 export EDITOR=nvim
 export VISUAL=nvim
-export BROWSER=firefox
 
 export GPG_TTY=$(tty)
 
@@ -47,3 +46,7 @@ export HYPRSHOT_DIR="$HOME/Pictures/screenshots"
 
 # adjust CDPATH to easily access repos for work 
 export CDPATH="$HOME/Development"
+
+# locally installed tools like claude
+export PATH="$HOME/.local/bin:$PATH"
+

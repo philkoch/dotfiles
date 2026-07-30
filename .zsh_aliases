@@ -5,8 +5,6 @@ alias la='ls -lha'
 
 # always mk complete path
 alias mkdir='mkdir -p'
-
-# pretty top
 alias top='htop'
 
 alias dev='cd ~/Development'
@@ -20,11 +18,30 @@ alias grep='rg'
 # alias cat='bat'
 alias lg='lazygit'
 
+# Xbox controller enter pairing mode
+alias xbox-pair="echo 1 | sudo tee /sys/bus/usb/drivers/xone-dongle/*/pairing"
+alias xbox-pair-stop="echo 0 | sudo tee /sys/bus/usb/drivers/xone-dongle/*/pairing"
+
+# Hyprland HDR
+alias hdr-on="hyprctl keyword monitor \"DP-1,3440x1440@100,0x0,1,bitdepth,10,cm,hdr,sdrbrightness,1.2,sdrsaturation,0.98\""
+alias hdr-off="hyprctl keyword monitor \"DP-1,3440x1440@100,0x0,1,bitdepth,8\""
+
+# taskwarrior / timewarrior
+alias todo='task'
+alias tis='timew summary :id'
+alias tisy='timew summary :id :yesterday'
+alias tisw='timew summary :id :week'
+alias tisl='timew summary :id :lastweek'
+alias tism='timew summary :id :month'
 
 # power management
 alias off='systemctl poweroff'
 alias restart='systemctl reboot'
 alias sus='systemctl suspend'
+
+# WORK
+
+alias glogin='gcloud auth login && gcloud auth application-default login'
 
 # sql connections
 alias mysql-local='mariadb -uroot -ppassword -h127.0.0.1'
@@ -43,14 +60,6 @@ alias docker-elastic="docker compose -f $DOCKER_APPS_DIR/elasticsearch-single-no
 alias docker-mysql="docker compose -f $DOCKER_APPS_DIR/mysql/docker-compose.yml"
 alias docker-redis="docker compose -f $DOCKER_APPS_DIR/redis/docker-compose.yml"
 
-# taskwarrior / timewarrior
-alias todo='task'
-alias tis='timew summary :id'
-alias tisy='timew summary :id :yesterday'
-alias tisw='timew summary :id :week'
-alias tisl='timew summary :id :lastweek'
-alias tism='timew summary :id :month'
-
 # processor development
 alias rundevproc='export KAFKA_PROCESSOR_CONFIG_PATH="config/config_dev.ini" && colorize_stderr poetry run python'
 alias rundevmod='export KAFKA_PROCESSOR_CONFIG_PATH="config/config_dev.ini" && colorize_stderr poetry run python -m'
@@ -60,18 +69,7 @@ alias similarweb="cd ~/Development/scripts-and-configs/workarounds/similar_web_m
 
 alias source-tracker="cd ~/Development/scripts-and-configs/workarounds/source-tracker"
 alias opoint-source-checker="poetry run opoint-source-checker check-list domains.txt --es-password=${ES_PROD_PASS} --opoint-token=${OPOINT_TOKEN}"
-
-# Xbox controller enter pairing mode
-alias xbox-pair="echo 1 | sudo tee /sys/bus/usb/drivers/xone-dongle/*/pairing"
-alias xbox-pair-stop="echo 0 | sudo tee /sys/bus/usb/drivers/xone-dongle/*/pairing"
-
-# Hyprland HDR
-# empty fields mean don't adjust
-alias hdr-on="hyprctl keyword monitor \"DP-1,3440x1440@100,0x0,1,bitdepth,10,cm,hdr,sdrbrightness,1.2,sdrsaturation,0.98\""
-alias hdr-off="hyprctl keyword monitor \"DP-1,3440x1440@100,0x0,1,bitdepth,8\""
-
-alias claude="~/.npm/modules/bin/claude"
-
+#
 ##########################################
 # FUNCTIONS                              #
 ##########################################
@@ -211,4 +209,48 @@ fix_zsh_history() {
     strings ~/.zsh_history_bad > ~/.zsh_history
     fc -R ~/.zsh_history
     rm ~/.zsh_history_bad
+}
+
+scan_doc() {
+      local name="${1:-scan-$(date +%Y%m%d-%H%M%S)}"
+      scanimage \
+          -d "airscan:e0:Canon TS6300 series" \
+          --resolution 300 \
+          --mode Color \
+          --scan-intent Document \
+          -l 0 -t 0 -x 210 -y 297 \
+          --format=pdf \
+          --output-file "${name}.pdf" \
+      && echo "Saved: ${name}.pdf"
+  }
+
+# TASKWARRIOR
+
+agenda() {
+    emulate -L zsh
+    local spec title filter n
+    for spec in \
+      "Überfällig|+OVERDUE" \
+      "Heute|due.before:tomorrow -OVERDUE" \
+      "Morgen|due.after:tomorrow due.before:today+2d" \
+      "Diese Woche|due.after:today+2d due.before:eow" \
+      "Später|due.after:eow"
+    do
+      title=${spec%%|*}
+      filter=${spec#*|}
+      n=$(task status:pending -WAITING ${=filter} count 2>/dev/null)
+      if (( n > 0 )); then
+        print -P "\n%B%F{cyan}── ${title} (${n}) ──%f%b"
+        task ${=filter} agenda
+      fi
+    done
+}
+#
+snooze() {
+    # snooze <id> <wait> [annotation...]
+    # z.B.:  snooze 52 3d nochmal bei Ben angestupst
+    emulate -L zsh
+    local id=$1 w=$2; shift 2
+    task "$id" modify wait:"$w" +waiting
+    (( $# )) && task "$id" annotate "$*"
 }
