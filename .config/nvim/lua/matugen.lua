@@ -1,37 +1,51 @@
-local M = {}
+ local M = {}
 
 function M.setup()
-	require("base16-colorscheme").setup({
-		-- Background tones
-		base00 = "#1a1b26", -- Default Background
-		base01 = "#24283b", -- Lighter Background (status bars)
-		base02 = "#2c3148", -- Selection Background
-		base03 = "#586691", -- Comments, Invisibles
-		-- Foreground tones
-		base04 = "#9aa5ce", -- Dark Foreground (status bars)
-		base05 = "#c0caf5", -- Default Foreground
-		base06 = "#c0caf5", -- Light Foreground
-		base07 = "#c0caf5", -- Lightest Foreground
-		-- Accent colors
-		base08 = "#f7768e", -- Variables, XML Tags, Errors
-		base09 = "#9ece6a", -- Integers, Constants
-		base0A = "#bb9af7", -- Classes, Search Background
-		base0B = "#7aa2f7", -- Strings, Diff Inserted
-		base0C = "#c1e996", -- Regex, Escape Chars
-		base0D = "#87abf8", -- Functions, Methods
-		base0E = "#af89f6", -- Keywords, Storage
-		base0F = "#bb0023", -- Deprecated, Embedded Tags
-	})
+  require('base16-colorscheme').setup({
+    base00 = '#000000',
+    base01 = '#0f1325',
+    base02 = '#171c32',
+    base03 = '#5d6682',
+    base04 = '#9aa5ce',
+    base05 = '#c0caf5',
+    base06 = '#c0caf5',
+    base07 = '#c0caf5',
+    base08 = '#f7768e',
+    base09 = '#9ece6a',
+    base0A = '#bb9af7',
+    base0B = '#7aa2f7',
+    base0C = '#c1e996',
+    base0D = '#87abf8',
+    base0E = '#af89f6',
+    base0F = '#b20928',
+  })
+
+  local hi = function(group, opts)
+    vim.api.nvim_set_hl(0, group, opts)
+  end
+
+  hi('TelescopeNormal',         { fg = '#c0caf5',          bg = '#000000' })
+  hi('TelescopeBorder',         { fg = '#5d6682',             bg = '#000000' })
+  hi('TelescopePromptNormal',   { fg = '#c0caf5',          bg = '#000000' })
+  hi('TelescopePromptBorder',   { fg = '#5d6682',             bg = '#000000' })
+  hi('TelescopePromptPrefix',   { fg = '#7aa2f7',             bg = '#000000' })
+  hi('TelescopePromptCounter',  { fg = '#9aa5ce',  bg = '#000000' })
+  hi('TelescopePromptTitle',    { fg = '#000000',             bg = '#7aa2f7' })
+  hi('TelescopePreviewTitle',   { fg = '#000000',             bg = '#bb9af7' })
+  hi('TelescopeResultsTitle',   { fg = '#000000',             bg = '#9ece6a' })
+  hi('TelescopeSelection',      { fg = '#c0caf5',          bg = '#171c32' })
+  hi('TelescopeSelectionCaret', { fg = '#7aa2f7',             bg = '#171c32' })
+  hi('TelescopeMatching',       { fg = '#7aa2f7',             bold = true })
 end
 
--- Register a signal handler for SIGUSR1 (matugen updates)
-local signal = vim.uv.new_signal()
-signal:start(
-	"sigusr1",
-	vim.schedule_wrap(function()
-		package.loaded["matugen"] = nil
-		require("matugen").setup()
-	end)
-)
+ -- Register a signal handler for SIGUSR1 (matugen updates)
+ local signal = vim.uv.new_signal()
+ signal:start(
+   'sigusr1',
+   vim.schedule_wrap(function()
+     package.loaded['matugen'] = nil
+     require('matugen').setup()
+   end)
+ )
 
-return M
+ return M

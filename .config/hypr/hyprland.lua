@@ -20,9 +20,8 @@ require("conf/binds")
 -- Written to ~/.config/hypr/noctalia.lua by the noctalia theme switcher. Loaded
 -- last so its colors win over general.col.* from conf/looks.lua. The pcall
 -- covers the case where no theme has been applied yet and the file is absent.
-hl.on("hyprland.start", function()
-	hl.exec_cmd("noctalia")
-end)
 pcall(function()
-	require("noctalia").apply_theme()
 end)
+
+-- For Noctalia Color templates
+require("noctalia").apply_theme()

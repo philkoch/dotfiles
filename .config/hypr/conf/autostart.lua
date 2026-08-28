@@ -15,5 +15,5 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("uwsm app -- udiskie")
 
     -- bar/fancy desktop widgets noctalia
-    hl.exec_cmd("uwsm app -- qs -c noctalia-shell")
+    hl.exec_cmd("uwsm app -- noctalia")
 end)

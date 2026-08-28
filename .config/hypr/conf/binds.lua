@@ -6,7 +6,7 @@ local mod      = "SUPER"
 local terminal = "kitty"
 
 -- noctalia <https://docs.noctalia.dev/>
-local ipc = "qs -c noctalia-shell ipc call"
+local ipc = "noctalia msg"
 
 -- Switch workspaces with mod + [0-9]
 -- Move active window to a workspace with mod + SHIFT + [0-9]
@@ -41,9 +41,9 @@ hl.bind(mod .. " + SHIFT + M", hl.dsp.exec_cmd("uwsm stop"))
 hl.bind(mod .. " + return",    hl.dsp.exec_cmd(terminal))
 
 -- noctalia keybinds <https://docs.noctalia.dev/getting-started/keybinds/>
-hl.bind(mod .. " + D",      hl.dsp.exec_cmd(ipc .. " launcher toggle"))            -- open launcher
-hl.bind(mod .. " + PERIOD", hl.dsp.exec_cmd(ipc .. " lockScreen lock"))            -- lock system
-hl.bind(mod .. " + COMMA",  hl.dsp.exec_cmd(ipc .. " sessionMenu lockAndSuspend")) -- suspend system
+hl.bind(mod .. " + D",      hl.dsp.exec_cmd(ipc .. " panel-toggle launcher"))    -- open launcher
+hl.bind(mod .. " + PERIOD", hl.dsp.exec_cmd(ipc .. " session lock"))             -- lock system
+hl.bind(mod .. " + COMMA",  hl.dsp.exec_cmd(ipc .. " session lock-and-suspend")) -- suspend system
 
 -- screenshots using hyprshot
 hl.bind(mod .. " + SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
