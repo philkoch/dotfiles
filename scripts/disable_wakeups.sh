@@ -8,6 +8,9 @@ WAKEUP=/proc/acpi/wakeup
 # KEEP=("XHC0" "XHC2" "XH00")
 KEEP=()
 
+# no sudo needed when run as root (e.g. via systemd)
+[[ $EUID -eq 0 ]] && SUDO="" || SUDO="sudo"
+
 echo "➡️  Disabling all ACPI wakeup devices except: ${KEEP[*]}"
 echo
 
@@ -16,6 +19,6 @@ while read -r dev; do
     echo "✅ Keeping enabled: $dev"
   else
     echo "❌ Disabling: $dev"
-    echo "$dev" | sudo tee $WAKEUP > /dev/null
+    echo "$dev" | $SUDO tee $WAKEUP > /dev/null
   fi
 done < <(grep '\*enabled' $WAKEUP | awk '{print $1}' | uniq)

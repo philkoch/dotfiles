@@ -1,0 +1,10 @@
+[Unit]
+Description=Disable unwanted ACPI wakeup devices
+After=multi-user.target suspend.target hibernate.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/phil/dotfiles/scripts/disable_wakeups.sh
+
+[Install]
+WantedBy=multi-user.target suspend.target hibernate.target

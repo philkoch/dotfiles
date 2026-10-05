@@ -30,3 +30,17 @@ systemctl --user enable --now taskwarrior_high_council.timer
 | ------- | ----------- |
 | taskwarrior_daily | creates a task for the Daily meeting in taskwarrior every day |
 | taskwarrior_high_council | creates a task for the High Council meeting in taskwarrior every day |
+
+## system-services
+
+System units live in `etc/systemd/system/` (ignored by stow). Install them by hand:
+
+```sh
+sudo cp etc/systemd/system/wakeup-fix.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now wakeup-fix.service
+```
+
+| service | description |
+| ------- | ----------- |
+| wakeup-fix | runs `scripts/disable_wakeups.sh` at boot and after resume to disable ACPI wakeup devices |
