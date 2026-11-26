@@ -25,3 +25,6 @@ end)
 
 -- For Noctalia Color templates
 require("noctalia").apply_theme()
+
+-- Active tab marker in the wallpaper red (red_sun_21-9.png), after apply_theme(), which sets it too
+hl.config({ group = { groupbar = { col = { active = "rgb(de3a2f)" } } } })
