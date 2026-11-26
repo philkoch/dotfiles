@@ -240,3 +240,23 @@ snooze() {
     task "$id" modify wait:"$w" +waiting
     (( $# )) && task "$id" annotate "$*"
 }
+
+local-llm-qwen36() {
+# starts local llama-server with Qwen3.6 + MTP (Multi-Token Prediction)
+  llama-server -hf unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL --jinja -c 131072 \
+    -ctk q8_0 -ctv q8_0 -fa on -ngl 99 --n-cpu-moe 20 -np 1 \
+    --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --host 172.17.0.1 --port 9931
+}
+local-llm-qwen38() {
+  llama-server -hf unsloth/Qwen3.8-27B-GGUF:UD-Q3_K_XL --jinja --no-mmproj -c 114688 \
+    -ctk q8_0 -ctv q4_0 -fa on -ngl 99 -np 1 \
+    --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --host 172.17.0.1 --port 9931 \
+    --no-reasoning-preserve --reasoning-effort medium
+}
+
+local-llm-mistral-small4() {
+  llama-server -hf unsloth/Mistral-Small-4-119B-2603-GGUF:UD-Q2_K_XL --jinja --no-mmproj \
+    -c 131072 -fa on -np 1 \
+    --reasoning-effort high --temp 0.7 \
+    --host 172.17.0.1 --port 9931
+}

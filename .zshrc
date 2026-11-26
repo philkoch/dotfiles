@@ -87,3 +87,6 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls $realpath'
 # run FZF-zsh integration after zsh-vim-mode
 zinit light softmoth/zsh-vim-mode
 source <(fzf --zsh)
+
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
