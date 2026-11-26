@@ -183,23 +183,9 @@ merge_pdfs() {
 }
 
 
-get_hyprland_version() {
-    hyprland --version | grep -oP 'Hyprland \K[0-9.]+' 2>/dev/null
-}
-
 update() {
-    # detects if hyprland was updated during the system-update and
-    # if so runs `hyprpm update`
-    version_before=$(get_hyprland_version)
     # update system, take paru options if any
     paru -Syu "$@"
-    version_after=$(get_hyprland_version)
-    if [[ "$version_before" != "$version_after" ]]; then
-        echo "Hyprland was updated: $version_before → $version_after. Running 'hyprpm update'"
-        hyprpm update
-    else
-        echo "Hyprland was not updated ($version_after), no hyprpm update necessary"
-    fi
 }
 
 fix_zsh_history() {
