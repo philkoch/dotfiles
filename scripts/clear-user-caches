@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+set -uo pipefail
+pip cache purge
+poetry cache list 2>/dev/null | while read -r c; do
+  [ -n "$c" ] && poetry cache clear "$c" --all -n
+done
+
+~/.config/systemd/user/clear-user-caches.service:
+[Unit]
+Description=Clear pip/poetry caches
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/clear-user-caches
+
+~/.config/systemd/user/clear-user-caches.timer:
+[Unit]
+Description=Weekly user cache cleanup
+
+[Timer]
+OnCalendar=weekly
+Persistent=true
+
+[Install]
+WantedBy=timers.target
