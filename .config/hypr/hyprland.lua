@@ -13,7 +13,7 @@ require("conf/monitors")
 require("conf/looks")
 require("conf/input")
 require("conf/rules")
-require("conf/hy3")
+require("conf/layout")
 require("conf/binds")
 
 -- For Noctalia Color templates

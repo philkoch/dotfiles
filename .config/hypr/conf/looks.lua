@@ -15,9 +15,8 @@ hl.config({
         resize_on_border = false,
         allow_tearing    = false,
 
-        -- use github.com/outfoxxed/hy3 to get i3wm tiling behaviour.
-        -- Until hyprpm has loaded the plugin this falls back to the default layout.
-        layout = "hy3",
+        -- dwindle settings and the layout binds live in conf/layout.lua
+        layout = "dwindle",
     },
 
     decoration = {

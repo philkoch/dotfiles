@@ -1,6 +1,6 @@
 -- Keybinds
 -- https://wiki.hypr.land/Configuring/Basics/Binds/
--- hy3-specific binds live in conf/hy3.lua
+-- layout binds (focus, move, splits, groups) live in conf/layout.lua
 
 local mod      = "SUPER"
 local terminal = "kitty"
